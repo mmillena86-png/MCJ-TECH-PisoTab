@@ -29,8 +29,9 @@ jobs:
           gradle-version: '8.9'
 
 
-      - name: Build debug APK
-        run: gradle --no-daemon -p MCJ_TECH_PisoTab_Android assembleDebug
+       - name: Build debug APK
+        run: gradle --no-daemon -p MCJ_TECH_PisoTab_Android assembleDebug -Dorg.gradle.jvmargs="-Xmx2048m"
+        run: gradle --no-daemo -p MCJ_TECH_PisoTab_Android assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
