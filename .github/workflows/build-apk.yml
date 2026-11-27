@@ -28,11 +28,6 @@ jobs:
         with:
           gradle-version: '8.9'
 
-            - name: Fix Java and Kotlin JVM target
-        run: |
-          FILE="MCJ_TECH_PisoTab_Android/app/build.gradle.kts"
-          sed -i '/android {/a\    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }' "$FILE"
-          sed -i '/kotlinOptions {/a\        jvmTarget = "17"' "$FILE"
 
       - name: Build debug APK
         run: gradle --no-daemon -p MCJ_TECH_PisoTab_Android assembleDebug
