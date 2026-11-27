@@ -28,10 +28,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Fix Java and Kotlin targets
+        run: |
+          FILE="MCJ_TECH_PisoTab_Android/app/build.gradle.kts"
+          sed -i '/android {/a\    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }' "$FILE"
+          sed -i '/kotlinOptions {/a\        jvmTarget = "17"' "$FILE"
 
-       - name: Build debug APK
-        run: gradle --no-daemon -p MCJ_TECH_PisoTab_Android assembleDebug -Dorg.gradle.jvmargs="-Xmx2048m"
-        run: gradle --no-daemo -p MCJ_TECH_PisoTab_Android assembleDebug
+      - name: Build debug APK
+        run: gradle --no-daemon -p MCJ_TECH_PisoTab_Android assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
